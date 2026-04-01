@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0F172A;
+    color: #F8FAFC;
+    font-family: 'Fira Code', 'JetBrains Mono', Consolas, monospace;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #22C55E;
+    color: #0F172A;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0F172A;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #334155;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #22C55E;
+  }
+}
+
+@layer utilities {
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(248, 250, 252, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(248, 250, 252, 0.025) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .green-glow-border {
+    box-shadow:
+      0 0 0 1px rgba(34, 197, 94, 0.3),
+      0 0 24px rgba(34, 197, 94, 0.08),
+      inset 0 0 24px rgba(34, 197, 94, 0.04);
+  }
+
+  .green-glow-text {
+    text-shadow: 0 0 24px rgba(34, 197, 94, 0.6);
+  }
+}
+
+/* Cursor blink */
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* Card lift on hover */
+.card-lift {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .blink,
+  .card-lift,
+  .card-lift:hover {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+}
